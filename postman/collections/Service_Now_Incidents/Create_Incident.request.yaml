@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{url}}api/now/table/incident"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"short_description\": \"System Network Issue along with VDI Issue for user ak3010\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{Access_Token_Nov}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Successful POST request\", function () {\r
+
+      \    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r
+
+      });\r
+
+      \r
+
+      const response = pm.response.json();\r
+
+      \r
+
+      pm.collectionVariables.set(\"sys_id_nov\",response.result.sys_id);"
+    language: text/javascript
+order: 1000

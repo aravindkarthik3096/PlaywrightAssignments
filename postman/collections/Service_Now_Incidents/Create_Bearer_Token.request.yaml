@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{url}}oauth_token.do"
+method: POST
+body:
+  type: urlencoded
+  content:
+    client_id: d06b37a57bd543a4b05f757d9397305b
+    client_secret: JjD(+E9BZOyys4[!5gT^XGgExRrb1JoT
+    username: admin
+    password: Kh*k4y4KoM$P
+    grant_type: password
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      const response = pm.response.json();\r
+
+      \r
+
+      pm.collectionVariables.set(\"Access_Token_Nov\",response.access_token);"
+    language: text/javascript
+order: 2000

@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{url}}api/now/table/incident/{{sys_id_nov}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{Access_Token_Nov}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });"
+    language: text/javascript
+order: 3000

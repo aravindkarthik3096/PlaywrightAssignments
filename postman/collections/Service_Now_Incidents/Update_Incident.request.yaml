@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{url}}api/now/table/incident/{{sys_id_nov}}"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"short_description\": \"System Network Issue along with VDI Issue for user ak3010 is solved and incident can be closed\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{Access_Token_Nov}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });"
+    language: text/javascript
+order: 4000
